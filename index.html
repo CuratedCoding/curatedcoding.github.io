@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curated Coding: plugins for ComfyUI, Cockpit and OpenCode</title>
+<meta name="description" content="Sharing what I curate: download ComfyUI models to the server, manage SnapRAID in Cockpit, and use local LLMs in OpenCode.">
+<link rel="canonical" href="https://curatedcoding.org/">
+<meta property="og:title" content="Curated Coding: plugins for ComfyUI, Cockpit and OpenCode">
+<meta property="og:description" content="Sharing what I curate: download ComfyUI models to the server, manage SnapRAID in Cockpit, and use local LLMs in OpenCode.">
+<meta property="og:url" content="https://curatedcoding.org/">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="home" href="index.html">Curated Coding</a>
+<a href="comfy-server-downloader.html">ComfyUI</a>
+<a href="cockpit-snapraid.html">SnapRAID</a>
+<a href="opencode-local-provider.html">OpenCode</a>
+<a href="https://github.com/CuratedCoding">GitHub</a>
+</header>
+<main>
+<h1>Human‑curated. AI‑written.</h1>
+<p class="lead">Sharing what I curate.</p>
+
+<section class="card">
+<h2><a href="comfy-server-downloader.html">Comfy Server Downloader</a></h2>
+<p class="hook">Stop ferrying 10GB models through your laptop.</p>
+<p>Running ComfyUI on a remote box or homelab GPU server shouldn't mean downloading checkpoints locally just to upload them back over a slow connection. Comfy Server Downloader puts a one-click server-side download right into your ComfyUI workflow—pulling missing models directly onto your server, dropping them into the right directory automatically, and letting you pause, resume, or cancel along the way.</p>
+</section>
+
+<section class="card">
+<h2><a href="cockpit-snapraid.html">Cockpit SnapRAID</a></h2>
+<p class="hook">Bring SnapRAID out of the terminal.</p>
+<p>SnapRAID gives homelab builders flexible disk redundancy and bit-rot protection without RAID lock-in—and Cockpit SnapRAID brings it out of the terminal. Monitor array health, manage parity syncs, and keep tabs on your SnapRAID daemon directly from your existing Linux Cockpit dashboard, with view-only access for anyone who should see the array but not change it.</p>
+</section>
+
+<section class="card">
+<h2><a href="opencode-local-provider.html">OpenCode Local Provider</a></h2>
+<p class="hook">Plug your local LLMs into OpenCode—without babysitting config files.</p>
+<p>If you run Ollama, LM Studio, vLLM, or llama.cpp across your workstation and homelab, keeping OpenCode's model list in sync gets old fast. OpenCode Local Provider unifies all your local and LAN inference endpoints under one provider with live runtime discovery, so whatever model you load is ready to code, with the thinking and effort levels your server offers right there in the model picker.</p>
+</section>
+</main>
+<footer>
+<p>Curated Coding. Human‑curated. AI‑written. Independent projects, not affiliated with the products they work with. Please review the code yourself and use it at your own risk.</p>
+</footer>
+</body>
+</html>

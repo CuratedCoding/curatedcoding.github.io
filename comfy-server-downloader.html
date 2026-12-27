@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download ComfyUI models to your server, not your browser</title>
+<meta name="description" content="Stop ferrying 10GB models through your laptop. This free ComfyUI extension downloads missing models straight to your remote server, into the right folder.">
+<link rel="canonical" href="https://curatedcoding.org/comfy-server-downloader.html">
+<meta property="og:title" content="Download ComfyUI models to your server, not your browser">
+<meta property="og:description" content="Stop ferrying 10GB models through your laptop. This free ComfyUI extension downloads missing models straight to your remote server, into the right folder.">
+<meta property="og:url" content="https://curatedcoding.org/comfy-server-downloader.html">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="home" href="index.html">Curated Coding</a>
+<a href="comfy-server-downloader.html">ComfyUI</a>
+<a href="cockpit-snapraid.html">SnapRAID</a>
+<a href="opencode-local-provider.html">OpenCode</a>
+<a href="https://github.com/CuratedCoding">GitHub</a>
+</header>
+<main>
+<p class="kicker">Comfy Server Downloader for ComfyUI</p>
+<h1>Stop ferrying 10GB models through your laptop.</h1>
+<p class="lead">Running ComfyUI on a remote box or homelab GPU server shouldn't mean downloading checkpoints locally just to upload them back over a slow connection. Comfy Server Downloader puts a one-click server-side download right into your ComfyUI workflow—pulling missing models directly onto your server, dropping them into the right directory automatically, and letting you pause, resume, or cancel along the way.</p>
+<p>Its full name is Curated's Comfy Server Downloader (CCSD). <a href="https://github.com/CuratedCoding/comfy-server-downloader">See it on GitHub</a>.</p>
+<figure>
+<img src="images/comfyui-server-model-download.webp" width="1600" height="971" alt="ComfyUI in a browser, with a panel called Downloads to the server showing a model 36 percent downloaded and Pause and Cancel buttons">
+<figcaption>A missing model downloading to the server.</figcaption>
+</figure>
+
+<h2>Who it is for</h2>
+<p>Anyone who runs ComfyUI on one machine and uses it from another, such as a home server, a GPU box or a Docker container. If you only use the Comfy Desktop app, you don't need it.</p>
+
+<h2>How it works</h2>
+<ol>
+<li>Open a template that has missing models and click <strong>Download</strong> or <strong>Download all</strong>.</li>
+<li>Watch the downloads panel, where you can pause, resume or cancel.</li>
+<li>If a model needs approval, its Hugging Face page opens. Approve it there, then click <strong>Download</strong> again.</li>
+</ol>
+<figure>
+<img src="images/comfyui-missing-models.webp" width="1200" height="1041" loading="lazy" alt="The ComfyUI Missing Models list, with a Download button for each of three models and a Download all button">
+<figcaption>You use ComfyUI's own list of missing models.</figcaption>
+</figure>
+
+<h2>Install</h2>
+<p>You need Python 3.11 or newer. In your <code>ComfyUI/custom_nodes</code> folder, run:</p>
+<pre><code>git clone https://github.com/CuratedCoding/comfy-server-downloader</code></pre>
+<p>Restart ComfyUI and refresh your browser.</p>
+
+<h2>Common questions</h2>
+<h3>Why does ComfyUI download models to my computer instead of the server?</h3>
+<p>In a web browser, the Download button is an ordinary browser download, so the file goes to the computer the browser is on. The extension has the server fetch the file instead.</p>
+<h3>Do I need a Hugging Face token?</h3>
+<p>Only for models that need approval. The easiest way to add one is to run <code>hf auth login</code> on the server. The <a href="https://github.com/CuratedCoding/comfy-server-downloader#install">README</a> explains the setup for Docker.</p>
+<h3>Is it safe on a shared network?</h3>
+<p>Anyone who can open ComfyUI on your server can start downloads that use your Hugging Face token, so secure your network first.</p>
+<h3>What has it been tested on?</h3>
+<p>I run it on a DGX Spark in Docker, and automatic tests cover Linux, Mac and Windows servers. Chrome and Civitai downloads have not been tried yet.</p>
+
+<p class="note">Claude Code wrote this extension. I curated and tested it. License: GPL‑3.0.</p>
+</main>
+<footer>
+<p>Curated Coding. Human‑curated. AI‑written. Independent projects, not affiliated with the products they work with. Please review the code yourself and use it at your own risk.</p>
+</footer>
+</body>
+</html>
