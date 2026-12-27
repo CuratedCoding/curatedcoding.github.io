@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SnipBoard: clipboard history and snipping tool for Mac and Linux</title>
+<meta name="description" content="A free clipboard manager, snipping tool and text extractor in one app for Mac and Linux. Search what you copied, mark up screenshots and copy text off the screen.">
+<link rel="canonical" href="https://curatedcoding.org/snipboard.html">
+<meta property="og:title" content="SnipBoard: clipboard history and snipping tool for Mac and Linux">
+<meta property="og:description" content="A free clipboard manager, snipping tool and text extractor in one app for Mac and Linux. Search what you copied, mark up screenshots and copy text off the screen.">
+<meta property="og:url" content="https://curatedcoding.org/snipboard.html">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div class="room open snipboard">
+<header>
+<a class="home" href="index.html">Curated Coding</a>
+<a href="comfy-server-downloader.html">ComfyUI</a>
+<a href="cockpit-snapraid.html">SnapRAID</a>
+<a href="opencode-local-provider.html">OpenCode</a>
+<a href="snipboard.html" aria-current="page">SnipBoard</a>
+<a href="https://github.com/CuratedCoding">GitHub</a>
+</header>
+<div class="hang">
+<div class="intro">
+<div>
+<p class="kicker">SnipBoard</p>
+<h1>Snapshots and clipboard for Mac and Linux, as easy as looking out a window.</h1>
+</div>
+<div>
+<p class="lead">SnipBoard puts a snipping tool, clipboard history and a text extractor in one app. Snap any part of the screen and mark it up on the spot, search what you've copied, even after a restart, paste several items in the order you pick, and lift text straight off the screen, with optional AI to tidy up your words before you paste.</p>
+<p class="actions"><a class="button" href="#install">Install</a> <a class="button quiet" href="https://github.com/CuratedCoding/Snipboard">See it on GitHub</a></p>
+</div>
+</div>
+<figure>
+<img class="frame" src="images/snipboard-taking-a-snip.webp" width="1800" height="1080" alt="Taking a snip: the screen dims and the chart being dragged over stays bright">
+<figcaption>Taking a snip. The part you drag over stays bright.</figcaption>
+</figure>
+</div>
+</div>
+
+<div class="notes">
+<section>
+<h2>Who it is for</h2>
+<div class="body">
+<p>Anyone on a Mac or a Linux desktop who copies, pastes and takes screenshots all day, and would like one app for all of it.</p>
+</div>
+</section>
+
+<section>
+<h2>What you can do</h2>
+<div class="body">
+<ul>
+<li><strong>Clipboard:</strong> search what you've copied, pin what you use often, paste several items in order, or paste as plain text.</li>
+<li><strong>Snips:</strong> capture a rectangle, a window, a freeform shape or the whole screen, then mark it up, crop it and share it. On a Mac, a scrolling snip captures pages taller than the screen.</li>
+<li><strong>Text Extractor:</strong> drag over any text on the screen to copy it, even when it's part of a picture.</li>
+<li><strong>AI, if you want it:</strong> rewrite copied text, change its fonts and styles, make lists, or ask about the text in a copied picture.</li>
+</ul>
+<figure>
+<img src="images/snipboard-text-extractor.webp" width="1500" height="900" loading="lazy" alt="The Text Extractor, with a paragraph on the screen selected to be copied">
+<figcaption>Drag over a paragraph, and its text is copied.</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="install">
+<h2>Install</h2>
+<div class="body">
+<p>On a Mac with macOS 14 or later, run this in Terminal. It picks the right version for your Mac, and running it again updates SnipBoard:</p>
+<div class="command"><pre tabindex="0"><code>curl -fsSL https://raw.githubusercontent.com/CuratedCoding/Snipboard/main/mac/install.sh | bash</code></pre></div>
+<p>On Debian 13 with KDE Plasma, download the <code>.deb</code> file from the <a href="https://github.com/CuratedCoding/Snipboard/releases/latest">latest release</a>, then run:</p>
+<div class="command"><pre tabindex="0"><code>sudo apt install ./snipboard_*.deb</code></pre></div>
+<p>If you'd rather not use Terminal on your Mac, the same page has a disk image to download.</p>
+</div>
+</section>
+
+<section>
+<h2>Common questions</h2>
+<div class="body">
+<h3>Which computers does it work on?</h3>
+<p>Macs with macOS 14 or later, and Debian 13 with KDE Plasma on X11. There is a version for Intel Macs, but it has not been tested on one yet. Other Linux desktops have not been tried yet either.</p>
+<h3>How do I open it?</h3>
+<p>On a Mac, press Option + Shift + V for the clipboard, S for a snip or T for the Text Extractor. On Linux, use the Windows key in place of Option. You can change the shortcuts in Settings.</p>
+<h3>Does what I copy leave my computer?</h3>
+<p>Your clipboard history stays on your computer, and copies your password manager marks as secret are skipped. The Text Extractor reads text on your own computer too. The AI is optional. On Linux and Intel Macs, you can use a small built-in model that runs on your computer, or choose a server such as Ollama or LM Studio, and then the text you work on is sent to that server. On Macs with an Apple chip, it uses Apple Intelligence and needs macOS 26 or later.</p>
+<h3>Why does my Mac block it the first time?</h3>
+<p>Only the downloaded disk image is blocked, because it is not signed with an Apple Developer ID. The <a href="https://github.com/CuratedCoding/Snipboard/blob/main/mac/README.md#opening-it-the-first-time">guide</a> shows how to allow it. Installing with the command avoids this.</p>
+</div>
+</section>
+
+<p class="note">AI-written, curated by me. License: GPL-3.0 or later.</p>
+</div>
+</main>
+<footer>
+<p>Curated Coding. Human‑curated. AI‑written. Independent projects, not affiliated with the products they work with. Please review the code yourself and use it at your own risk.</p>
+</footer>
+<script>
+document.querySelectorAll('.command').forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent='Copy';
+b.onclick=async()=>{try{await navigator.clipboard.writeText(c.querySelector('code').textContent);b.textContent='Copied'}catch{b.textContent='Select it'}setTimeout(()=>b.textContent='Copy',2000)};c.append(b)})
+</script>
+</body>
+</html>

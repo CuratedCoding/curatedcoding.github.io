@@ -1,5 +1,10 @@
 # Changes
 
+## 1.2.0 (2026-12-27)
+
+- Added SnipBoard: a room on the front page, a page of its own, and a link in the menu.
+- The front page title and description for search engines now include it.
+
 ## 1.1.1 (2026-12-27)
 
 - Reconnected curatedcoding.org so GitHub creates its security certificate.
