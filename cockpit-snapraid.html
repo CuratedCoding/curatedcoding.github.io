@@ -14,27 +14,44 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<main>
+<div class="room open snapraid">
 <header>
 <a class="home" href="index.html">Curated Coding</a>
 <a href="comfy-server-downloader.html">ComfyUI</a>
-<a href="cockpit-snapraid.html">SnapRAID</a>
+<a href="cockpit-snapraid.html" aria-current="page">SnapRAID</a>
 <a href="opencode-local-provider.html">OpenCode</a>
 <a href="https://github.com/CuratedCoding">GitHub</a>
 </header>
-<main>
+<div class="hang">
+<div class="intro">
+<div>
 <p class="kicker">Cockpit SnapRAID</p>
 <h1>Bring SnapRAID out of the terminal.</h1>
+</div>
+<div>
 <p class="lead">SnapRAID gives homelab builders flexible disk redundancy and bit-rot protection without RAID lock-in—and Cockpit SnapRAID brings it out of the terminal. Monitor array health, manage parity syncs, and keep tabs on your SnapRAID daemon directly from your existing Linux Cockpit dashboard, with view-only access for anyone who should see the array but not change it.</p>
-<p><a href="https://github.com/CuratedCoding/cockpit-snapraid">See it on GitHub</a>.</p>
+<p class="actions"><a class="button" href="#install">Install</a> <a class="button quiet" href="https://github.com/CuratedCoding/cockpit-snapraid">See it on GitHub</a></p>
+</div>
+</div>
 <figure>
-<img src="images/cockpit-snapraid-dashboard.webp" width="1600" height="943" alt="The SnapRAID page in Cockpit, showing a healthy array, its status, and Diff, Sync and Scrub buttons">
+<img class="frame" src="images/cockpit-snapraid-status.webp" width="1871" height="672" alt="The SnapRAID page in Cockpit, showing a healthy array, its status, and Diff, Sync and Scrub buttons">
 <figcaption>The dashboard, inside Cockpit.</figcaption>
 </figure>
+</div>
+</div>
 
+<div class="notes">
+<section>
 <h2>Who it is for</h2>
+<div class="body">
 <p>People who protect their disks with SnapRAID and would like a web page for it, with Cockpit's own sign-in in front.</p>
+</div>
+</section>
 
+<section>
 <h2>What you can do</h2>
+<div class="body">
 <ul>
 <li><strong>Dashboard:</strong> see array health and when the last diff, sync and scrub ran, and start a new one with live progress.</li>
 <li><strong>Disks:</strong> check each disk's space, 24-hour temperature graph, hours in use, chance of failure and SMART details.</li>
@@ -43,24 +60,39 @@
 <li><strong>Recovery:</strong> undelete groups of files by name pattern and repair silent data errors.</li>
 <li><strong>Settings:</strong> change the schedule, limits, notifications and hooks.</li>
 </ul>
+</div>
+</section>
 
+<section id="install">
 <h2>Install</h2>
+<div class="body">
 <p>You need Cockpit, and <a href="https://github.com/amadvance/snapraid-daemon">snapraid-daemon</a> running on the same server with its REST API on <code>127.0.0.1:7627</code>. Download the <code>.deb</code> file from the <a href="https://github.com/CuratedCoding/cockpit-snapraid/releases/latest">latest release</a>, then run:</p>
-<pre><code>sudo apt install ./cockpit-snapraid_*_all.deb</code></pre>
+<div class="command"><pre tabindex="0"><code>sudo apt install ./cockpit-snapraid_*_all.deb</code></pre></div>
 <p>Reload Cockpit in your browser.</p>
+</div>
+</section>
 
+<section>
 <h2>Common questions</h2>
+<div class="body">
 <h3>Does SnapRAID have a web interface?</h3>
 <p>snapraid-daemon has one built in, but it has no sign-in and no encryption, so it is not safe to open to your network as it is. This plugin talks to the daemon inside the server and uses Cockpit's sign-in and encryption.</p>
 <h3>Does it work without snapraid-daemon?</h3>
 <p>No. The plugin gets everything it shows from the daemon.</p>
 <h3>Can other accounts on the server still reach the daemon?</h3>
 <p>With the standard version, yes. A separate <a href="https://github.com/CuratedCoding/cockpit-snapraid/tree/curated/security-hardening">security-hardening version</a> blocks them, but it also removes view-only access.</p>
+</div>
+</section>
 
 <p class="note">Written with Claude Code and Codex. Tested in a virtual machine and in use on my own system. License: LGPL‑2.1 or later.</p>
+</div>
 </main>
 <footer>
 <p>Curated Coding. Human‑curated. AI‑written. Independent projects, not affiliated with the products they work with. Please review the code yourself and use it at your own risk.</p>
 </footer>
+<script>
+document.querySelectorAll('.command').forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent='Copy';
+b.onclick=async()=>{try{await navigator.clipboard.writeText(c.querySelector('code').textContent);b.textContent='Copied'}catch{b.textContent='Select it'}setTimeout(()=>b.textContent='Copy',2000)};c.append(b)})
+</script>
 </body>
 </html>

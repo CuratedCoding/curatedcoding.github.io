@@ -1,5 +1,9 @@
 # Changes
 
+## 1.1.0 (2026-12-27)
+
+- New gallery design on every page: a colored room and framed pictures for each project, a drawing for OpenCode Local Provider, and Install and Copy buttons.
+
 ## 1.0.1 (2026-12-27)
 
 - Connected the website to curatedcoding.org.

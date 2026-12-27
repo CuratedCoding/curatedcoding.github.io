@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" font-family="Optima,Candara,'Noto Sans',sans-serif" font-size="30">
+<rect width="960" height="720" fill="#edeee6"/>
+<g fill="none" stroke-width="16" stroke-linecap="round">
+<path d="M150 120C420 120 395 335 470 345" stroke="#24408e"/>
+<path d="M150 286C300 286 350 355 470 355" stroke="#1d5a43"/>
+<path d="M150 434C300 434 350 365 470 365" stroke="#e0a526"/>
+<path d="M150 600C420 600 395 385 470 375" stroke="#a63d22"/>
+<path d="M480 360H760" stroke="#191b1f" stroke-width="28"/>
+</g>
+<circle cx="130" cy="120" r="46" fill="#24408e"/><rect x="84" y="234" width="92" height="92" fill="#1d5a43"/>
+<path d="M130 388l54 96H76z" fill="#e0a526"/><path d="M84 600a46 46 0 0 1 92 0v46H84z" fill="#a63d22"/>
+<g fill="#191b1f"><text x="196" y="98">Ollama</text><text x="192" y="258" font-size="28">LM Studio</text><text x="196" y="478">vLLM</text><text x="196" y="642">llama.cpp</text></g>
+<circle cx="500" cy="360" r="92" fill="#191b1f"/><text x="500" y="371" fill="#edeee6" text-anchor="middle" font-size="38">local</text>
+<rect x="690" y="190" width="200" height="340" fill="#191b1f"/>
+<text x="790" y="244" fill="#edeee6" text-anchor="middle">OpenCode</text>
+<g><rect x="722" y="430" width="38" height="60" fill="#e0a526"/><rect x="771" y="370" width="38" height="120" fill="#e0a526"/><rect x="820" y="290" width="38" height="200" fill="#e0a526"/></g>
+<g fill="#191b1f" text-anchor="middle"><text x="790" y="574" font-size="26">thinking and effort</text></g>
+</svg>

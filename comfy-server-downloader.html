@@ -14,27 +14,45 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<main>
+<div class="room open comfy">
 <header>
 <a class="home" href="index.html">Curated Coding</a>
-<a href="comfy-server-downloader.html">ComfyUI</a>
+<a href="comfy-server-downloader.html" aria-current="page">ComfyUI</a>
 <a href="cockpit-snapraid.html">SnapRAID</a>
 <a href="opencode-local-provider.html">OpenCode</a>
 <a href="https://github.com/CuratedCoding">GitHub</a>
 </header>
-<main>
+<div class="hang">
+<div class="intro">
+<div>
 <p class="kicker">Comfy Server Downloader for ComfyUI</p>
 <h1>Stop ferrying 10GB models through your laptop.</h1>
+</div>
+<div>
 <p class="lead">Running ComfyUI on a remote box or homelab GPU server shouldn't mean downloading checkpoints locally just to upload them back over a slow connection. Comfy Server Downloader puts a one-click server-side download right into your ComfyUI workflow—pulling missing models directly onto your server, dropping them into the right directory automatically, and letting you pause, resume, or cancel along the way.</p>
-<p>Its full name is Curated's Comfy Server Downloader (CCSD). <a href="https://github.com/CuratedCoding/comfy-server-downloader">See it on GitHub</a>.</p>
+<p class="more">Its full name is Curated's Comfy Server Downloader (CCSD).</p>
+<p class="actions"><a class="button" href="#install">Install</a> <a class="button quiet" href="https://github.com/CuratedCoding/comfy-server-downloader">See it on GitHub</a></p>
+</div>
+</div>
 <figure>
-<img src="images/comfyui-server-model-download.webp" width="1600" height="971" alt="ComfyUI in a browser, with a panel called Downloads to the server showing a model 36 percent downloaded and Pause and Cancel buttons">
+<img class="frame" src="images/comfyui-server-model-download.webp" width="1600" height="971" alt="ComfyUI in a browser, with a panel called Downloads to the server showing a model 36 percent downloaded and Pause and Cancel buttons">
 <figcaption>A missing model downloading to the server.</figcaption>
 </figure>
+</div>
+</div>
 
+<div class="notes">
+<section>
 <h2>Who it is for</h2>
+<div class="body">
 <p>Anyone who runs ComfyUI on one machine and uses it from another, such as a home server, a GPU box or a Docker container. If you only use the Comfy Desktop app, you don't need it.</p>
+</div>
+</section>
 
+<section>
 <h2>How it works</h2>
+<div class="body">
 <ol>
 <li>Open a template that has missing models and click <strong>Download</strong> or <strong>Download all</strong>.</li>
 <li>Watch the downloads panel, where you can pause, resume or cancel.</li>
@@ -44,13 +62,21 @@
 <img src="images/comfyui-missing-models.webp" width="1200" height="1041" loading="lazy" alt="The ComfyUI Missing Models list, with a Download button for each of three models and a Download all button">
 <figcaption>You use ComfyUI's own list of missing models.</figcaption>
 </figure>
+</div>
+</section>
 
+<section id="install">
 <h2>Install</h2>
+<div class="body">
 <p>You need Python 3.11 or newer. In your <code>ComfyUI/custom_nodes</code> folder, run:</p>
-<pre><code>git clone https://github.com/CuratedCoding/comfy-server-downloader</code></pre>
+<div class="command"><pre tabindex="0"><code>git clone https://github.com/CuratedCoding/comfy-server-downloader</code></pre></div>
 <p>Restart ComfyUI and refresh your browser.</p>
+</div>
+</section>
 
+<section>
 <h2>Common questions</h2>
+<div class="body">
 <h3>Why does ComfyUI download models to my computer instead of the server?</h3>
 <p>In a web browser, the Download button is an ordinary browser download, so the file goes to the computer the browser is on. The extension has the server fetch the file instead.</p>
 <h3>Do I need a Hugging Face token?</h3>
@@ -59,11 +85,18 @@
 <p>Anyone who can open ComfyUI on your server can start downloads that use your Hugging Face token, so secure your network first.</p>
 <h3>What has it been tested on?</h3>
 <p>I run it on a DGX Spark in Docker, and automatic tests cover Linux, Mac and Windows servers. Chrome and Civitai downloads have not been tried yet.</p>
+</div>
+</section>
 
 <p class="note">Claude Code wrote this extension. I curated and tested it. License: GPL‑3.0.</p>
+</div>
 </main>
 <footer>
 <p>Curated Coding. Human‑curated. AI‑written. Independent projects, not affiliated with the products they work with. Please review the code yourself and use it at your own risk.</p>
 </footer>
+<script>
+document.querySelectorAll('.command').forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent='Copy';
+b.onclick=async()=>{try{await navigator.clipboard.writeText(c.querySelector('code').textContent);b.textContent='Copied'}catch{b.textContent='Select it'}setTimeout(()=>b.textContent='Copy',2000)};c.append(b)})
+</script>
 </body>
 </html>
