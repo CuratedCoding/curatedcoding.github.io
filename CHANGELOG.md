@@ -1,5 +1,9 @@
 # Changes
 
+## 1.2.1 (2026-12-27)
+
+- New SnipBoard pictures on the front page: the app on a Mac desktop, with its clipboard panel beside it.
+
 ## 1.2.0 (2026-12-27)
 
 - Added SnipBoard: a room on the front page, a page of its own, and a link in the menu.
