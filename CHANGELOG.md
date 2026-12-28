@@ -1,5 +1,9 @@
 # Changes
 
+## 1.3.2 (2026-12-28)
+
+- Links to the site now have a picture to show when they are shared, one for each page. The pages themselves look the same.
+
 ## 1.3.1 (2026-12-28)
 
 - Added a key file so the site can tell Bing and other search engines when its pages change. Nothing visible changed.
