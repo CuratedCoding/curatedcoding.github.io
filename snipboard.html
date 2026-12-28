@@ -31,13 +31,30 @@
 <h1>Snapshots and clipboard for Mac and Linux, as easy as looking out a window.</h1>
 </div>
 <div>
-<p class="lead">SnipBoard puts a snipping tool, clipboard history and a text extractor in one app. Snap any part of the screen and mark it up on the spot, search what you've copied, even after a restart, paste several items in the order you pick, and lift text straight off the screen, with optional AI to tidy up your words before you paste.</p>
+<p class="lead">SnipBoard puts a snipping tool, clipboard history and a text extractor in one app. Snap any part of the screen and mark it up on the spot, search what you've copied, even after a restart, paste several items in the order you pick, and lift text straight off the screen. Tidy up your words with AI before you paste: built-in, or choose your own model.</p>
 <p class="actions"><a class="button" href="#install">Install</a> <a class="button quiet" href="https://github.com/CuratedCoding/Snipboard">See it on GitHub</a></p>
 </div>
 </div>
-<figure>
-<img class="frame" src="images/snipboard-taking-a-snip.webp" width="1800" height="1080" alt="Taking a snip: the screen dims and the chart being dragged over stays bright">
-<figcaption>Taking a snip. The part you drag over stays bright.</figcaption>
+<figure class="flip" role="group" aria-label="Pictures of SnipBoard">
+<div class="stage">
+<div class="frame reel" tabindex="0" role="group" aria-label="Pictures, scroll sideways to see the next one">
+<div class="shot" data-caption="SnipBoard on a Mac. Press the shortcut or New to start a snip.">
+<picture>
+<source media="(max-width:34rem)" srcset="images/snipboard-app-window-small.webp" width="650" height="425">
+<img src="images/snipboard-app-window.webp" width="1088" height="547" alt="SnipBoard's window on a Mac desktop, with buttons for a new snip, pictures, video, a timer, the Text Extractor and the clipboard">
+</picture>
+<p class="glass"><img src="images/snipboard-hello-1.webp" width="1020" height="202" alt="AI built-in" style="--x:180;--y:20;--w:408"> <span>or choose your own model</span></p>
+<p class="glass"><img src="images/snipboard-hello-2.webp" width="1397" height="292" alt="Snip anything" style="--x:105;--y:20;--w:558.8"> <span>and mark it up on the spot</span></p>
+<p class="glass"><img src="images/snipboard-hello-3.webp" width="1325" height="292" alt="Find any copy" style="--x:119;--y:20;--w:530"> <span>even after a restart</span></p>
+<p class="glass"><img src="images/snipboard-hello-4.webp" width="1185" height="292" alt="Lift any text" style="--x:147;--y:20;--w:474"> <span>straight off the screen</span></p>
+</div>
+<picture data-caption="The Text Extractor. Drag over a paragraph, and its text is copied.">
+<source media="(max-width:34rem)" srcset="images/snipboard-text-extractor-small.webp" width="1000" height="654">
+<img src="images/snipboard-text-extractor.webp" width="1500" height="900" alt="The Text Extractor, with a paragraph on the screen selected to be copied">
+</picture>
+</div>
+</div>
+<figcaption aria-live="polite">SnipBoard on a Mac. Press the shortcut or New to start a snip.</figcaption>
 </figure>
 </div>
 </div>
@@ -57,12 +74,8 @@
 <li><strong>Clipboard:</strong> search what you've copied, pin what you use often, paste several items in order, or paste as plain text.</li>
 <li><strong>Snips:</strong> capture a rectangle, a window, a freeform shape or the whole screen, then mark it up, crop it and share it. On a Mac, a scrolling snip captures pages taller than the screen.</li>
 <li><strong>Text Extractor:</strong> drag over any text on the screen to copy it, even when it's part of a picture.</li>
-<li><strong>AI, if you want it:</strong> rewrite copied text, change its fonts and styles, make lists, or ask about the text in a copied picture.</li>
+<li><strong>AI, built-in or choose your own model:</strong> rewrite copied text, change its fonts and styles, make lists, or ask about the text in a copied picture. Macs with an Apple chip use Apple Intelligence. On Linux and Intel Macs, use the small built-in model, or choose your own from Ollama, LM Studio or any OpenAI-compatible server.</li>
 </ul>
-<figure>
-<img src="images/snipboard-text-extractor.webp" width="1500" height="900" loading="lazy" alt="The Text Extractor, with a paragraph on the screen selected to be copied">
-<figcaption>Drag over a paragraph, and its text is copied.</figcaption>
-</figure>
 </div>
 </section>
 
@@ -100,6 +113,12 @@
 <script>
 document.querySelectorAll('.command').forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent='Copy';
 b.onclick=async()=>{try{await navigator.clipboard.writeText(c.querySelector('code').textContent);b.textContent='Copied'}catch{b.textContent='Select it'}setTimeout(()=>b.textContent='Copy',2000)};c.append(b)})
+document.querySelectorAll('.flip').forEach(f=>{const r=f.querySelector('.reel'),s=[...r.children],c=f.querySelector('figcaption');let i=0,t;
+const show=n=>{if(n!==i){i=n;c.textContent=s[i].dataset.caption}},go=d=>{show((i+d+s.length)%s.length);r.scrollTo({left:i*r.clientWidth})};
+r.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>show(Math.round(r.scrollLeft/r.clientWidth)),150)});
+r.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(d)}};
+[['prev','Previous picture',-1,'M15 4 7 12l8 8'],['next','Next picture',1,'m9 4 8 8-8 8']].forEach(([k,l,d,p])=>{const b=document.createElement('button');b.type='button';b.className=k;b.ariaLabel=l;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>';b.onclick=()=>go(d);r.parentNode.append(b)})})
 </script>
+<script src="glass.js"></script>
 </body>
 </html>

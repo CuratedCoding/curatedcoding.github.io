@@ -1,5 +1,11 @@
 # Changes
 
+## 1.3.0 (2026-12-28)
+
+- SnipBoard's picture now has messages in glass lettering that write themselves above the app, on the front page and on SnipBoard's own page.
+- SnipBoard's page opens with the Mac desktop picture, with arrows to flip to the Text Extractor.
+- Both pages now say the AI is built-in, or you can choose your own model.
+
 ## 1.2.1 (2026-12-27)
 
 - New SnipBoard pictures on the front page: the app on a Mac desktop, with its clipboard panel beside it.

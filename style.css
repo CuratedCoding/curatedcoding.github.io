@@ -69,6 +69,31 @@ header .home::before{content:"";width:1.35rem;height:1.35rem;border:.3rem solid 
 figcaption{font-size:.95rem;margin-top:1.1rem}
 @media(min-width:60rem){.intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}}
 
+/* pictures you flip through with arrows */
+.stage,.flip figcaption,.duo+.words{position:relative}
+.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel>*{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.reel img{height:100%;aspect-ratio:1088/547;object-fit:cover;object-position:top}
+.reel:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.stage button{position:absolute;top:50%;width:clamp(2.75rem,4.4vw,3.75rem);aspect-ratio:1;padding:0;display:grid;place-items:center;transform:translate(-50%,-50%);left:clamp(4px,.5vw,7px);background:#fbfcfa;color:#191b1f;border:0;border-radius:50%;box-shadow:0 .2rem .8rem rgb(0 0 0/.45);cursor:pointer}
+.stage .next{left:auto;right:clamp(4px,.5vw,7px);transform:translate(50%,-50%)}
+.stage button:hover{background:#191b1f;color:#fff}
+.stage button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.stage svg{width:46%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:34rem){.reel img{aspect-ratio:650/425}.stage button{left:.4rem}.stage .next{right:.4rem}}
+@media(prefers-reduced-motion:reduce){.reel{scroll-behavior:auto}}
+
+/* glass handwriting on the photo. Positions are in the photo's own pixels, 1088 across; glass.js writes the words */
+.shot{--px:calc(100cqw/1088);--left:0;--top:0;position:relative;container-type:inline-size;overflow:hidden}
+.glass{position:absolute;inset:0;pointer-events:none;opacity:0}
+.glass:first-of-type{opacity:1}.shot.writing .glass{opacity:0}
+.glass img,.glass svg{position:absolute;left:calc((var(--x) - var(--left))*var(--px));top:calc((var(--y) - var(--top))*var(--px));width:calc(var(--w)*var(--px));height:auto;overflow:visible;filter:drop-shadow(0 calc(2*var(--px)) calc(4*var(--px)) rgb(30 20 50/.45))}
+.glass span{position:absolute;left:calc((384 - var(--left))*var(--px));top:calc((137 - var(--top))*var(--px));transform:translateX(-50%);white-space:nowrap;font:600 calc(29*var(--px))/1.3 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI Variable Display","Segoe UI",sans-serif;letter-spacing:-.005em;color:rgb(255 255 255/.94);text-shadow:0 calc(1.5*var(--px)) calc(5*var(--px)) rgb(30 20 50/.5)}
+/* two lights on the glass; scrolling moves the weight from one to the other */
+.light-l{opacity:calc(.6 + .4*var(--lean,.5))}.light-r{opacity:calc(1 - .4*var(--lean,.5))}
+@media(max-width:34rem){.shot{--px:calc(100cqw/650);--left:86;--top:6}.glass span{font-size:calc(31*var(--px))}}
+
 .notes{max-width:calc(84rem + 2*var(--pad));margin:0 auto;padding:clamp(2rem,5vw,4rem) var(--pad)}
 .notes section{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem clamp(2rem,5vw,5rem);padding:clamp(2rem,4vw,3.25rem) 0}
 .notes section+section{border-top:1px solid var(--rule)}
