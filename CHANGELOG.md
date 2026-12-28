@@ -1,5 +1,9 @@
 # Changes
 
+## 1.3.1 (2026-12-28)
+
+- Added a key file so the site can tell Bing and other search engines when its pages change. Nothing visible changed.
+
 ## 1.3.0 (2026-12-28)
 
 - SnipBoard's picture now has messages in glass lettering that write themselves above the app, on the front page and on SnipBoard's own page.
