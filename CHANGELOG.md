@@ -1,5 +1,9 @@
 # Changes
 
+## 1.3.3 (2026-12-28)
+
+- The front page now tells search engines the site's name, "Curated Coding", also written "CuratedCoding". Nothing visible changed.
+
 ## 1.3.2 (2026-12-28)
 
 - Links to the site now have a picture to show when they are shared, one for each page. The pages themselves look the same.
