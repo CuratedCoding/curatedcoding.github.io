@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://curatedcoding.org/</loc></url>
-<url><loc>https://curatedcoding.org/comfy-server-downloader.html</loc></url>
-<url><loc>https://curatedcoding.org/cockpit-snapraid.html</loc></url>
-<url><loc>https://curatedcoding.org/opencode-local-provider.html</loc></url>
-<url><loc>https://curatedcoding.org/snipboard.html</loc></url>
+<url><loc>https://curatedcoding.org/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://curatedcoding.org/comfy-server-downloader.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://curatedcoding.org/cockpit-snapraid.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://curatedcoding.org/opencode-local-provider.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://curatedcoding.org/snipboard.html</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>
