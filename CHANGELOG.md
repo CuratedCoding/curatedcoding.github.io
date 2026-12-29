@@ -1,5 +1,11 @@
 # Changes
 
+## 1.3.5 (2026-12-29)
+
+- The front page title and search description now say what Curated Coding is instead of listing the projects.
+- The "Curated Coding" link at the top of each page goes to the plain address, so search engines see one front page and not two.
+- Shortened the SnipBoard search description. The pages look the same.
+
 ## 1.3.4 (2026-12-28)
 
 - Each project page now tells search engines what the app is, what it runs on, its license, and that it is free.
